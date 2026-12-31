@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+  --color-accent: #c8462b;
+  --color-muted: #6b6b6b;
+  --color-subtle: #9a9a9a;
+  --color-line: #e5e5e5;
+  --color-line-strong: #cccccc;
+  --color-surface: #f4f4f2;
+  --color-surface-alt: #ebebea;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal editorial carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .splash-reduced-exempt {
+    transition-duration: 350ms !important;
+  }
+}
+
+/* ── Sample Dark Garment-Label Splash Intro (CSS + SVG only, ~2.8s) ─────── */
+
+/* Gentle hero zoom revealed when splash curtains open (1.06 -> 1) */
+html[data-splash='hold'] .splash-hero-media img {
+  transform: scale(1.06);
+}
+
+html[data-splash='reveal'] .splash-hero-media img {
+  transform: scale(1);
+  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Deep ink #0E0D0C woven cloth background (CSS only) */
+.splash-dark-fabric {
+  background-color: #0e0d0c;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(243, 238, 228, 0.024) 0px,
+      rgba(243, 238, 228, 0.024) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(243, 238, 228, 0.02) 0px,
+      rgba(243, 238, 228, 0.02) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  background-size: 4px 4px, 4px 4px, 5px 5px;
+}
+
+/* Static soft vignette over ink fabric */
+.splash-vignette {
+  background-image: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(243, 238, 228, 0.03) 0%,
+    rgba(14, 13, 12, 0.18) 52%,
+    rgba(0, 0, 0, 0.68) 100%
+  );
+}
+
+/* Woven label interior slightly deeper satin texture */
+.splash-label-surface {
+  background-color: #131110;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(243, 238, 228, 0.022) 0px,
+      rgba(243, 238, 228, 0.022) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-size: 3px 3px;
+}
+
+/* Stitched vertical seam edge on each curtain panel */
+.splash-seam-stitches {
+  background-image: repeating-linear-gradient(
+    180deg,
+    #c8462b 0px,
+    #c8462b 9px,
+    transparent 9px,
+    transparent 16px
+  );
+}
+
+.splash-serif-wordmark {
+  font-family: "Bodoni Moda", Georgia, "Times New Roman", serif;
+}
+
+@keyframes splash-curve-draw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splash-needle-glide {
+  0% {
+    transform: translate3d(-12vw, 24px, 0) rotate(-14deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  20% {
+    transform: translate3d(14vw, -18px, 0) rotate(8deg);
+  }
+  38% {
+    transform: translate3d(34vw, 22px, 0) rotate(-12deg);
+  }
+  56% {
+    transform: translate3d(54vw, -12px, 0) rotate(7deg);
+  }
+  74% {
+    transform: translate3d(76vw, 18px, 0) rotate(-10deg);
+  }
+  90% {
+    transform: translate3d(94vw, -6px, 0) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(110vw, -12px, 0) rotate(2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes splash-stitch-appear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-letter-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes splash-est-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes splash-light-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+  }
+}
+
+@keyframes splash-stage-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes splash-curtain-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes splash-curtain-right {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.splash-curve-thread {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: splash-curve-draw 900ms cubic-bezier(0.35, 0, 0.25, 1) 0ms forwards;
+}
+
+.splash-needle-glide {
+  will-change: transform, opacity;
+  animation: splash-needle-glide 940ms cubic-bezier(0.35, 0, 0.25, 1) 0ms forwards;
+}
+
+.splash-stitch-seg {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splash-stitch-appear 110ms ease-out forwards;
+}
+
+.splash-word-letter {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: splash-letter-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-est-text {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: splash-est-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) 1320ms forwards;
+}
+
+.splash-light-sweep {
+  opacity: 0;
+  will-change: transform, opacity;
+  background-image: linear-gradient(
+    90deg,
+    rgba(243, 238, 228, 0) 0%,
+    rgba(243, 238, 228, 0.16) 50%,
+    rgba(243, 238, 228, 0) 100%
+  );
+  animation: splash-light-sweep 580ms ease-in-out 1480ms forwards;
+}
+
+.splash-stage-exit {
+  animation: splash-stage-fade-out 170ms ease-in 1930ms forwards;
+}
+
+.splash-curtain-left {
+  will-change: transform;
+  animation: splash-curtain-left 700ms cubic-bezier(0.76, 0, 0.24, 1) 2100ms forwards;
+}
+
+.splash-curtain-right {
+  will-change: transform;
+  animation: splash-curtain-right 700ms cubic-bezier(0.76, 0, 0.24, 1) 2100ms forwards;
+}
